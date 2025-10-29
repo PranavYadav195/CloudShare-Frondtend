@@ -1,0 +1,79 @@
+import React from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Landing from "./pages/Landing";
+import Dashboard from "./pages/Dashboard";
+import MyFiles from "./pages/MyFiles";
+import Upload from "./pages/Upload"; // ✅ FIXED import
+import Subscription from "./pages/Subscription";
+import Transaction from "./pages/Transaction";
+import { RedirectToSignIn, SignedOut, SignedIn } from "@clerk/clerk-react"; // ✅ FIXED (used SignedIn)
+import {Toaster} from 'react-hot-toast';
+import {  UserCreditsProvider } from "./context/UserCreditsContext";
+function App() {
+  return (
+    <>
+    <UserCreditsProvider >
+      <BrowserRouter>
+      <Toaster />
+        
+        <Routes>
+          <Route path="/" element={<Landing />} />
+
+          <Route
+            path="/dashboard"
+            element={
+              <>
+                <SignedIn><Dashboard /></SignedIn>
+                <SignedOut><RedirectToSignIn /></SignedOut>
+              </>
+            }
+          />
+
+          <Route
+            path="/myfiles"
+            element={
+              <>
+                <SignedIn><MyFiles /></SignedIn>
+                <SignedOut><RedirectToSignIn /></SignedOut>
+              </>
+            }
+          />
+
+          <Route
+            path="/upload"
+            element={
+              <>
+                <SignedIn><Upload /></SignedIn>
+                <SignedOut><RedirectToSignIn /></SignedOut>
+              </>
+            }
+          />
+
+          <Route
+            path="/subscription"
+            element={
+              <>
+                <SignedIn><Subscription /></SignedIn>
+                <SignedOut><RedirectToSignIn /></SignedOut>
+              </>
+            }
+          />
+
+          <Route
+            path="/transaction"
+            element={
+              <>
+                <SignedIn><Transaction /></SignedIn>
+                <SignedOut><RedirectToSignIn /></SignedOut>
+              </>
+            }
+          />
+
+          <Route path="/*" element={<RedirectToSignIn />} />
+        </Routes>
+      </BrowserRouter></UserCreditsProvider>
+    </>
+  );
+}
+
+export default App;
